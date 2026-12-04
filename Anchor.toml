@@ -1,0 +1,16 @@
+[toolchain]
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+group_order = "EqJRw5mguNpCxjFeMr82nWVXfTUkKmR9Usu7UgHzAsPc"
+
+[programs.devnet]
+group_order = "EqJRw5mguNpCxjFeMr82nWVXfTUkKmR9Usu7UgHzAsPc"
+
+[provider]
+cluster = "localnet"
+wallet = "keys/deployer.json"

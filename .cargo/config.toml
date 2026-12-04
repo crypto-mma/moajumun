@@ -1,0 +1,9 @@
+[resolver]
+incompatible-rust-versions = "fallback"
+
+[target.sbpf-solana-solana]
+rustflags = ["-Zlocation-detail=none", "-Cllvm-args=-ir-outliner", "-Cllvm-args=-inline-threshold=10"]
+
+# Devnet rejected SBPFv0/v1 deployments on 2026-12-08 (SIMD-0500). `npm run build:v3` builds the deployed binary.
+[target.sbpfv3-solana-solana]
+rustflags = ["-Zlocation-detail=none", "-Cllvm-args=-ir-outliner", "-Cllvm-args=-inline-threshold=10"]
