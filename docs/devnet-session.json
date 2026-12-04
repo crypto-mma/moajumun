@@ -1,0 +1,78 @@
+{
+  "tag": "496c1d556a",
+  "programId": "EqJRw5mguNpCxjFeMr82nWVXfTUkKmR9Usu7UgHzAsPc",
+  "mint": "71GUtHWeR6YJGAM8Rfwv44fspEWPavehgMYi3rxu43a4",
+  "ids": {
+    "success": "1",
+    "failure": "2"
+  },
+  "people": {
+    "seller": "7zy7FdHqW6D65qB3YZixZekQXAsFh4wPPjHzRB5QATu7",
+    "fee": "9wu8kFJpW3PBbpKAikdsRnhf7fisW28AosDfDmReDbTM",
+    "first": "AKmZkhwHbnkpTDLDMCAs6PWRhUT3vCwHvedwvJJQexMD",
+    "bulk": "5FtHrFiyKBr27agjVNukk9xuiG7aEERjBAA2ApLmWoY8",
+    "refund": "Hf7wzBoZs2cKaPethd46SD2aHmnia23kct5DD8rh5FD6"
+  },
+  "transactions": [
+    {
+      "label": "시험용 USDC 발행 계정 생성",
+      "signature": "39ff5QiMfNsbb7BnXoy8hCHrNBanqa7yJ64Ti3Lwxmr8tQ4zB1nQ6UiSJAaox7QEHSAUVTH9HkyZdsY25yQZdRtP"
+    },
+    {
+      "label": "판매사 계정 준비",
+      "signature": "2maiYmPk9vCcBdBUwjsD73MK3BafPsgHMVHGQehXm3MvDMsaj3i5oH6zZNqLAoiByG6wLHWWTPEKHCFLcfUEFwGg"
+    },
+    {
+      "label": "수수료 계정 준비",
+      "signature": "48CefyL3AjcpD6AeUKGCCqZXrLeWwfbYsSnQPEhjYTnU47u9Pd6kxq2yuuRqxCpN5rhySt2iFN17svCATAPrJBDj"
+    },
+    {
+      "label": "첫 구매자 계정 준비",
+      "signature": "63yBn3SfouNw1HERnJoDXiXGTVpCDkLaenHh2Gj2ALJdQYMgrkQwhmpWzV1uis6qqC7gPeb6gJbBXfz8wU528CTx"
+    },
+    {
+      "label": "추가 구매자 계정 준비",
+      "signature": "8pRftmCcBLfm9oXHwacw57b6fB4BRoZBuX5Ct6nT3FMEWYuWYNCyZ5KsdY3MZfuctK5uEyx5Zeb1PGjMe42eqKx"
+    },
+    {
+      "label": "미달 구매자 계정 준비",
+      "signature": "24vkYr358e5r9eMaC7QkkZhtFByA8q9Tc7L3LSTDoxD3s9Xkyk76qepgB7fSdWkBAeiPM4aYCeoSVBkkj2H867y6"
+    },
+    {
+      "label": "두 회차 개설",
+      "signature": "X3Am4m4CWmtERY5VrwbS9uGG9ZHMAX6563q3gpL84iAQqHXL5squGXfnGxL2sUjU5NrQnY1SHMoeMqa8SVM9HY3"
+    },
+    {
+      "label": "첫 구매자 1대 예치",
+      "signature": "2PeEwBq4doTUMRkVo2pJEP2d8GQQ3SPpbFt5hQHbVtCCKnzj4XpywdQ5tV6BsjSw3iecwMw4DvYfWLHkeJzHefRM"
+    },
+    {
+      "label": "추가 18대 예치",
+      "signature": "4pW9q8R2KfsPQVXu4PApGuRRmRjgqJtWheEC3VVv6kEDKeyd79jsuAhNS1LwbBTfPV6xyTSMat4Lv6KSHiK12RTW"
+    },
+    {
+      "label": "미달 9대 예치",
+      "signature": "4TUoKbpxKxqiLZ9cGvMQn9EHmmcKhXtGDe1cAXnd2LtCcBvv27TJPzzdoEEiZ8LbM33Bb1Tp6fzbcWVt6EjRGFFA"
+    },
+    {
+      "label": "20번째 예치",
+      "signature": "3fKJqF1B8nQvFq2cm8YZoMeckWMxwcXUrM525hbiXXFktvvoZXXqygC3GsCULnq7J8pjTP6s3iZvp5tpJGyS721e"
+    },
+    {
+      "label": "성사 회차 정산",
+      "signature": "3i3vwT2UsNzGyjReMvpDo185xDfVCY1qRTxMmDHHEmeEQWPGec7wSTztKpYKQMP91iCqprMX3ztsxUf44Fp6YHhu"
+    },
+    {
+      "label": "첫 구매자 차액 청구",
+      "signature": "3V9G5wdbLMWE536M9mKWtebsyQ2a3NLnrKprGi5St4sS7p4siRBydsooCJ7c1FZoRD46FNdqFGfpwUhozS4TouZ6"
+    },
+    {
+      "label": "추가 구매자 차액 청구",
+      "signature": "2TuDbr1rWuabNrMwGwwqnRfXmuv2tj3JjXo6K8ZV7F7f57ctEixNduMNuNE54ucM5qT593igsQS3UgsJaxzFSMt1"
+    },
+    {
+      "label": "미달 전액 반환",
+      "signature": "2FXDZEaxobshi8UYe89cEwK4QS5GKCzbRdWoQQ2ave2MmWB1XRwGMXnvpcKfXfcwuoGwPBt8s1oYDK8LHmaRyqZp"
+    }
+  ]
+}

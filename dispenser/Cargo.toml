@@ -1,0 +1,19 @@
+[package]
+name = "trial-dispenser"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.84"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-account-info = "2.3.0"
+solana-cpi = "2.2.1"
+solana-program-entrypoint = "2.3.0"
+solana-program-error = "2.2.2"
+solana-program-pack = "2.2.1"
+solana-pubkey = { version = "2.4.0", features = ["curve25519"] }
+solana-system-interface = { version = "1.0.0", features = ["bincode"] }
+solana-sysvar = "2.3.0"
+spl-token = { version = "8.0.0", features = ["no-entrypoint"] }

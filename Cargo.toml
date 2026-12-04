@@ -1,0 +1,10 @@
+[workspace]
+members = ["programs/group-order", "dispenser"]
+resolver = "2"
+
+[profile.release]
+opt-level = "z"
+panic = "abort"
+overflow-checks = true
+lto = "fat"
+codegen-units = 1

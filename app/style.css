@@ -1,0 +1,190 @@
+/* Hallmark · checked: 2026-12-01 · genre: modern-minimal (inferred) · shape: app screen
+ * floor: 0 FAIL · direction: designer/memory/design/group-order.md (order sheet and ledger)
+ * built: the project · redesign: restyle · v2.0.0 */
+:root{color-scheme:light;
+  --paper:#f3f0e7;--cell:#faf8f2;--ink:#1d1f1b;--sub:#5d5a51;--faint:#8b877b;--line:#d5cfc1;--rule:#1d1f1b;
+  --accent:#1e5a3c;--accent-hover:#174a31;--accent-ink:#fbfaf5;--accent-tint:#d9e6d8;
+  --short:#8a7a66;--error:#7a3b26;
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(0.23,1,0.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;word-break:keep-all;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent-tint);color:var(--ink)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+code{font-family:var(--mono);font-size:.82em;letter-spacing:0}
+s{text-decoration-thickness:2px}
+.sep{display:inline-block;width:1px;height:.9em;background:var(--line);margin:0 12px;vertical-align:-.08em}
+
+/* Masthead */
+.top{border-bottom:1px solid var(--rule)}
+.topInner,.page,.lower{width:min(1200px,calc(100% - 48px));margin:0 auto}
+.topInner{display:flex;align-items:baseline;gap:20px;padding:16px 0 12px}
+.brand{font-weight:750;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.top h1{font-size:16px;font-weight:500;color:var(--sub)}
+.top .unit{margin-left:-12px;font-size:14px;color:var(--faint)}
+.top nav{margin-left:auto;display:flex;gap:20px;font-size:14px;color:var(--sub)}
+.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink);text-decoration:underline}
+.net{color:var(--faint)}
+
+/* Rounds and demo tools */
+.page{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:44px;padding:20px 0 8px;align-items:start}
+.round{padding:0 0 20px}
+.round+.round{border-top:1px solid var(--line);padding-top:16px}
+.roundHead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px}
+.roundHead h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.roundMeta{font-size:14px;color:var(--sub)}
+.roundMeta b{font-weight:600;color:var(--ink)}
+
+.strip{--gap:4px;--h:36px;position:relative}
+.marks{position:relative;height:24px}
+.mark{position:absolute;bottom:8px;right:calc((1 - var(--k) / var(--n)) * 100%);padding-right:8px;white-space:nowrap;font-size:13px;line-height:1;color:var(--sub);transition:color .4s var(--ease)}
+.mark b{font-weight:600;color:var(--ink)}
+.mark::after{content:"";position:absolute;right:-1px;top:-4px;width:2px;height:calc(100% + 12px + var(--h) + 8px);background:var(--faint);transition:background-color .4s var(--ease)}
+.mark.hit{color:var(--accent);font-weight:600}.mark.hit b{color:var(--accent)}.mark.hit::after{background:var(--accent)}
+.mark.missed{color:var(--short)}.mark.missed::after{background:var(--short)}
+.cells{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gap);height:var(--h)}
+.cells li{border:1px solid var(--line);background:var(--cell);border-radius:2px}
+.cells li.on{background:var(--ink);border-color:var(--ink)}
+.strip.reached .cells li.on{background:var(--accent);border-color:var(--accent)}
+.strip.short .cells li.on{background:var(--short);border-color:var(--short)}
+.cells li.fresh{animation:fill .45s var(--ease)}
+@keyframes fill{from{background-color:var(--cell);border-color:var(--line)}}
+.scale{display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--faint)}
+
+.statement{margin:12px 0;font-size:18px;line-height:1.3;display:flex;align-items:baseline;flex-wrap:wrap;row-gap:4px}
+.statement>strong{font-size:34px;font-weight:700;letter-spacing:-.02em;margin-right:2px}
+.round.failure .statement{display:block;font-size:17px;line-height:1.5}
+.round.failure .statement>strong{font-size:26px}
+.round.failure .statement strong{font-weight:700}
+.price{display:inline-flex;align-items:baseline;gap:8px;margin-left:8px}
+.price .was{font-size:22px;color:var(--faint);font-weight:500}
+.price .now{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.price.reached .now{color:var(--accent)}
+.price.changed .now{animation:rise .5s var(--ease)}
+.price.changed .was{animation:appear .5s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes appear{from{opacity:0}}
+.txLink{margin-left:8px;font-size:15px;color:var(--accent);font-weight:600;text-decoration:underline}
+
+table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead th{font-size:13px;color:var(--sub);font-weight:500;border-bottom:1px solid var(--rule);padding-top:0;vertical-align:bottom}
+.buyer{font-size:16px}
+.buyer tbody th code{font-size:14px;color:var(--sub);white-space:nowrap}
+.buyer tbody td{font-size:18px;font-weight:600}
+.buyer .hint{color:var(--faint);font-weight:400}
+.buyer td.back>span{display:inline-flex;align-items:baseline;gap:8px;padding:0 8px;margin-right:-8px;border-radius:2px}
+.buyer td.back strong{font-size:24px;font-weight:700}
+.buyer td.back .was{color:var(--faint);font-weight:500}
+.buyer .arrow{color:var(--faint);font-weight:400}
+.buyer td.back .flash{animation:flash 3.2s linear}
+@keyframes flash{0%,70%{background:var(--accent-tint)}100%{background:transparent}}
+
+.shipping{margin:0;font-size:15px;color:var(--sub)}
+.empty{padding:28px 0;font-size:17px;color:var(--sub);border-top:1px solid var(--line)}
+
+.tools{position:sticky;top:16px;border-left:1px solid var(--line);padding:0 0 0 24px}
+.tools h2{font-size:16px;font-weight:700}
+.toolsNote{margin:4px 0 12px;font-size:13px;color:var(--sub)}
+.tools ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tools button{width:100%;min-height:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;text-align:left;padding:8px 12px;border-radius:3px;line-height:1.3;transition:background-color .15s,border-color .15s,transform .1s}
+.tools button span{font-size:15px;font-weight:600}
+.tools button small{font-size:12px;opacity:.75}
+.tools .step{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.tools .step:hover:enabled{border-color:var(--ink)}
+.tools .button{background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink)}
+.tools .button:hover:enabled{background:var(--accent-hover)}
+.tools button:active:enabled{transform:scale(.98)}
+.tools button:disabled{cursor:default}
+.tools .step:disabled{color:var(--faint);border-color:transparent;background:transparent}
+.tools .button:disabled{opacity:.6}
+.tools li.done .step{color:var(--faint)}
+.tools li.done .step span{text-decoration:line-through;text-decoration-thickness:1px}
+.toolsStatus{margin-top:12px;font-size:13px;color:var(--sub);min-height:20px}
+.toolsError{margin-top:8px;font-size:13px;color:var(--error)}
+
+/* Seller ledger */
+.lower{padding:8px 0 0}
+.ledger{border-top:1px solid var(--rule);padding-top:16px;scroll-margin-top:12px}
+.ledger header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+.ledger h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.ledgerNote{font-size:13px;color:var(--sub)}
+.ledgerGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px}
+.book{font-size:16px}
+.book tbody td{font-weight:600}
+.book tr.row-refunds td:last-child,.book tr.row-claimed td:nth-child(2){color:var(--accent)}
+.historyHead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--faint)}
+.historyHead h3{font-size:13px;font-weight:500;color:var(--sub)}
+.history ul{list-style:none;margin:0;padding:0}
+.history a{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;text-decoration:none}
+.history a:hover span{text-decoration:underline}
+.history code{color:var(--sub);font-size:12px}
+.history summary{padding:8px 0;font-size:13px;color:var(--sub);cursor:pointer}
+
+.wallet{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.wallet summary{cursor:pointer;font-weight:600}
+.wallet p{margin:8px 0;color:var(--sub)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;text-decoration:none}
+.button.secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+.button:disabled{opacity:.55;cursor:default}
+footer{margin:28px 0 0;padding:12px 0 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;color:var(--faint)}
+
+/* Transaction receipt page */
+.receipt{width:min(1000px,calc(100% - 48px));margin:0 auto;padding-bottom:40px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:28px 0 16px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:28px;letter-spacing:-.02em}
+.slot{font-size:14px;color:var(--sub);margin-top:4px}
+.card{padding-top:20px}
+.card h2{font-size:18px}
+.receipt dl{display:grid;grid-template-columns:152px 1fr;gap:12px 16px;margin:16px 0 24px;font-size:15px}
+.receipt dt{color:var(--sub)}
+.receipt dd{margin:0;overflow-wrap:anywhere}
+.receipt h3{font-size:15px;margin-bottom:8px}
+.balances{font-size:14px;margin-bottom:20px}
+.receipt th code{overflow-wrap:anywhere}
+.explorer{color:var(--accent);font-weight:600}
+
+@media (max-width:900px){
+  .topInner,.page,.lower{width:calc(100% - 32px)}
+  .topInner{flex-wrap:wrap;row-gap:4px}
+  .top nav{margin-left:0;width:100%}
+  .page{grid-template-columns:1fr;gap:20px}
+  .tools{position:static;border-left:0;border-top:1px solid var(--rule);padding:16px 0 0}
+  .ledgerGrid{grid-template-columns:1fr;gap:24px}
+  .ledger header{flex-direction:column;gap:4px}
+}
+@media (max-width:560px){
+  .strip{--gap:2px;--h:28px}
+  .marks{height:40px}
+  .mark{white-space:normal;width:max-content;max-width:152px;text-align:right;line-height:1.25}
+  .roundHead{flex-direction:column;gap:0}
+  .statement>strong,.price .now{font-size:28px}
+  .buyer{font-size:14px}
+  .buyer thead th{font-size:12px}
+  .buyer tbody td{font-size:16px}
+  .buyer td.back strong{font-size:20px}
+  th,td{padding:8px 4px}
+  .receipt dl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+.intro{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:24px 0 8px}
+.intro h1{font-size:clamp(22px,3vw,34px);letter-spacing:-.04em;line-height:1.25}
+.intro p{margin-top:8px;color:var(--sub);font-size:15px}
+.evidence a,.book td a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.evidence{border-left:1px solid var(--line);padding-left:22px}
+.evidence h2{font-size:20px}.evidence p,.evidence li{font-size:14px;margin:8px 0}
+.evidence ul{padding-left:18px}.evidence button{margin:8px 0}
+@media(max-width:760px){.evidence{border-left:0;border-top:1px solid var(--line);padding:14px 0}}

@@ -1,0 +1,5 @@
+[resolver]
+incompatible-rust-versions = "fallback"
+
+[target.sbpf-solana-solana]
+rustflags = ["-Zlocation-detail=none", "-Cllvm-args=-ir-outliner", "-Cllvm-args=-inline-threshold=10"]
